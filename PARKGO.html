@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PARKGO</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            width: 100%;
+            min-height: 120px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 220px;
+            height: 80px;
+        }
+
+        .logo img {
+            width: 120%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .menu a:hover {
+            color: #ff6b35;
+        }
+
+        #toggleMenu {
+            display: none;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* Mobile Navbar */
+
+        @media(max-width:768px) {
+
+            .navbar {
+                min-height: 90px;
+            }
+
+            .logo {
+                width: 170px;
+                height: 60px;
+            }
+
+            #toggleMenu {
+                display: block;
+            }
+
+            .menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                text-align: center;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: .4s;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+            }
+
+            .menu a {
+                padding: 18px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .menu.active {
+                max-height: 400px;
+            }
+
+        }
+
+        /* Hero */
+
+        .hero {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .text {
+            width: 80%;
+            padding: 30px;
+        }
+
+        .text h2 {
+            color: #555;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .text p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        .text button {
+
+            margin-top: 25px;
+            padding: 14px 32px;
+
+            background: linear-gradient(135deg, #2c2c2c, #444);
+
+            border: none;
+            border-radius: 50px;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: .3s;
+
+        }
+
+        .text button:hover {
+
+            transform: translateY(-3px);
+
+        }
+
+        /* Carousel Section */
+
+        .slider {
+
+            display: flex;
+
+            justify-content: center;
+
+            padding: 20px;
+
+        }
+
+        #carouselExample {
+
+            width: 450px;
+
+            height: 400px;
+
+            overflow: hidden;
+
+
+        }
+
+        .carousel-item {
+
+            height: 400px;
+
+        }
+
+        .carousel-item img {
+            margin-left: 60px;
+            margin-top: 15px;
+
+            width: 75%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+        .carousel-caption {
+
+            background: rgba(0, 0, 0, .5);
+
+            border-radius: 10px;
+
+            padding: 10px;
+
+            bottom: 20px;
+
+        }
+
+        .carousel-caption h5 {
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+        }
+
+        .carousel-caption p {
+
+            font-size: 14px;
+
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px) {
+
+            .text {
+
+                width: 95%;
+
+                padding: 20px;
+
+            }
+
+            .text h2 {
+
+                font-size: 30px;
+
+            }
+
+            .text p {
+
+                font-size: 16px;
+
+            }
+
+            #carouselExample {
+
+                width: 90%;
+
+                height: 320px;
+
+            }
+
+            .carousel-item {
+
+                height: 320px;
+
+            }
+
+        }
+
+        @media(max-width:480px) {
+
+            .text h2 {
+
+                font-size: 24px;
+
+            }
+
+            .text p {
+
+                font-size: 14px;
+
+            }
+
+            .text button {
+
+                width: 100%;
+
+            }
+
+        }
+
+        .About-Us {
+
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+
+        }
+
+        .Parta {
+
+            width: 50%;
+
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 70px 50px 70px 20px;
+        }
+
+        .Parta img {
+            margin-top: 140px;
+            width: 300px;
+            max-height: 600px;
+
+        }
+
+        .Partb {
+            width: 50%;
+
+            padding: 20px;
+        }
+
+        .Partb h1 {
+            color: #ff6b35;
+            font-weight: 700;
+            margin-top: 70px;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+
+        .box-container {
+
+            display: flex;
+            flex-wrap: wrap;
+
+        }
+
+        .box1 {
+            margin: 08px;
+            border-radius: 20px;
+            width: 450px;
+            height: 150px;
+
+        }
+
+        .box1 img {
+            width: 100px;
+            margin-left: 10px;
+            margin-top: 30px;
+        }
+
+        .box1 h5 {
+            height: 120px;
+            padding: 10px;
+            color: gray;
+            width: 100%;
+            margin-left: 180px;
+
+            font-size: 20px;
+            margin-top: -100px;
+            text-align: justify;
+        }
+
+        /* =======================
+   Tablet (992px)
+======================= */
+        @media (max-width: 992px) {
+
+            .About-Us {
+                flex-direction: column;
+            }
+
+            .Parta,
+            .Partb {
+                width: 100%;
+            }
+
+            .Parta {
+                justify-content: center;
+                padding: 40px 20px;
+            }
+
+            .Parta img {
+                width: 250px;
+                margin-top: 0;
+            }
+
+            .Partb h1 {
+                margin-top: 20px;
+                font-size: 34px;
+            }
+
+            .box1 {
+                width: 100%;
+            }
+        }
+
+        /* =======================
+   Mobile (768px)
+======================= */
+        @media (max-width: 768px) {
+
+            .Parta img {
+                width: 200px;
+            }
+
+            .Partb h1 {
+                font-size: 28px;
+            }
+
+            .box1 {
+                width: 100%;
+                height: auto;
+                padding: 15px;
+                text-align: center;
+            }
+
+            .box1 img {
+                width: 80px;
+                margin: 0 auto 15px;
+                display: block;
+            }
+
+            .box1 h5 {
+                margin: 0;
+                min-height: auto;
+                font-size: 16px;
+                text-align: center;
+                background: transparent;
+            }
+        }
+
+        /* =======================
+   Small Mobile (480px)
+======================= */
+        @media (max-width: 480px) {
+
+            .Partb h1 {
+                font-size: 24px;
+            }
+
+            .Parta {
+                padding: 20px 10px;
+            }
+
+            .Parta img {
+                width: 170px;
+            }
+
+            .box1 {
+                margin: 5px;
+                padding: 10px;
+            }
+
+            .box1 h5 {
+                font-size: 14px;
+            }
+        }
+
+        .Product {
+            width: 100%;
+            min-height: 100vh;
+            background: #f7f7f7;
+            padding: 60px 20px;
+        }
+
+        .Product h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        .Product h2 span {
+            color: #e67e5f;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+        }
+
+        .card {
+            background-color: rgb(237, 232, 232);
+            ;
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+
+        }
+
+        .card img {
+            margin-left: 110px;
+            margin-top: 20px;
+            width: 75px;
+        }
+
+        .card h3 {
+
+            width: 80%;
+            font-size: 20px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 700;
+            margin-left: 30px;
+        }
+
+        .card p {
+            width: 100%;
+
+            font-size: 18px;
+            text-align: center;
+            margin-top: 30px;
+            font-weight: 500;
+        }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            .Product {
+                padding: 50px 15px;
+            }
+
+            .Product h2 {
+                font-size: 34px;
+                margin-bottom: 40px;
+            }
+
+            .card {
+                max-width: 320px;
+            }
+
+            .card h3 {
+                font-size: 18px;
+            }
+
+            .card p {
+                font-size: 16px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .Product {
+                padding: 40px 10px;
+            }
+
+            .Product h2 {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .card-container {
+                gap: 20px;
+            }
+
+            .card {
+                max-width: 100%;
+                min-height: auto;
+            }
+
+            .card img {
+                width: 65px;
+            }
+
+            .card h3 {
+                font-size: 17px;
+            }
+
+            .card p {
+                font-size: 15px;
+            }
+        }
+
+        .Our-product {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 120px;
+
+            padding: 20px 0;
+        }
+
+        .title {
+
+            text-align: center;
+            font-size: 60px;
+            font-weight: 300;
+            line-height: 1.2;
+            margin: 0;
+            padding: 10px 20px;
+        }
+
+        .title span {
+
+            color: #ef7c5f;
+            font-weight: 500;
+        }
+
+        .cotainer-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+            min-height: 100vh;
+
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .box-cotainer {
+            width: 100%;
+            max-width: 650px;
+
+            margin: 10px;
+            border-radius: 20px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .box-card {
+            background: #fff;
+            width: 100%;
+            min-height: 450px;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            box-sizing: border-box;
+        }
+
+        .features {
+            flex: 1;
+        }
+
+        .features h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #222;
+            font-weight: 700;
+        }
+
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .features li {
+            font-size: 22px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .features li::before {
+            content: "●";
+            color: red;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 18px;
+        }
+
+        .phone {
+            flex: 1;
+            text-align: center;
+        }
+
+        .phone img {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+        }
+
+        .phone h3 {
+            margin-top: 15px;
+            font-size: 42px;
+            color: #111;
+        }
+
+        /* Large Tablets */
+        @media (max-width: 992px) {
+            .box-card {
+                padding: 30px;
+            }
+
+            .features h2 {
+                font-size: 28px;
+            }
+
+            .features li {
+                font-size: 20px;
+            }
+
+            .phone h3 {
+                font-size: 36px;
+            }
+        }
+
+        /* Tablets & Mobile */
+        @media (max-width: 768px) {
+            .cotainer-box {
+                padding: 15px;
+            }
+
+            .box-cotainer {
+                margin: 10px 0;
+            }
+
+            .box-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+                min-height: auto;
+            }
+
+            .features,
+            .phone {
+                width: 100%;
+            }
+
+            .features h2 {
+                font-size: 26px;
+                margin-bottom: 20px;
+            }
+
+            .features li {
+                font-size: 18px;
+                padding-left: 0;
+            }
+
+            .features li::before {
+                position: static;
+                margin-right: 8px;
+            }
+
+            .phone img {
+                max-width: 150px;
+            }
+
+            .phone h3 {
+                font-size: 30px;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 480px) {
+            .box-card {
+                padding: 20px;
+                border-radius: 15px;
+            }
+
+            .features h2 {
+                font-size: 22px;
+            }
+
+            .features li {
+                font-size: 16px;
+                line-height: 1.6;
+            }
+
+            .phone img {
+                max-width: 120px;
+            }
+
+            .phone h3 {
+                font-size: 24px;
+            }
+        }
+
+        /* ===========================
+   OUR PLANS
+=========================== */
+
+        .Our-Plans {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+
+            width: 100%;
+            min-height: 100vh;
+
+            padding: 80px 40px;
+
+            background-image: url("./images/Backgound image.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            box-sizing: border-box;
+        }
+
+        /* ===========================
+   PLAN CARD
+=========================== */
+
+        .Plan-box {
+            width: 320px;
+            min-height: 520px;
+
+            background: #ffffff;
+            border-radius: 25px;
+
+            padding: 35px 30px;
+            margin: 10px;
+
+            display: flex;
+            flex-direction: column;
+
+            box-sizing: border-box;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+
+            transition: all 0.35s ease;
+        }
+
+        .Plan-box:hover {
+            background: #4f4a68;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===========================
+   HEADING
+=========================== */
+
+        .Plan-box h2 {
+            text-align: center;
+            color: #ef6b47;
+            font-size: 42px;
+            font-weight: 500;
+            margin-bottom: 35px;
+            transition: 0.35s;
+        }
+
+        .Plan-box:hover h2 {
+            color: #ffffff;
+        }
+
+        /* ===========================
+   LIST
+=========================== */
+
+        .Plan-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+        }
+
+        .Plan-box ul li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            font-size: 18px;
+            color: #666666;
+
+            margin-bottom: 20px;
+
+            transition: 0.35s;
+        }
+
+        .Plan-box:hover ul li {
+            color: #ffffff;
+        }
+
+        .Plan-box ul li i {
+            color: #ef6b47;
+            font-size: 18px;
+            flex-shrink: 0;
+            transition: 0.35s;
+        }
+
+        /* ===========================
+   BUTTON
+=========================== */
+
+        .Plan-box button {
+            width: 100%;
+            height: 65px;
+
+            border: none;
+            border-radius: 50px;
+
+            background: #605b7b;
+            color: #ffffff;
+
+            font-size: 24px;
+            font-weight: 500;
+
+            cursor: pointer;
+
+            margin-top: 20px;
+
+            transition: 0.35s;
+        }
+
+        .Plan-box:hover button {
+            background: #ffffff;
+            color: #4f4a68;
+        }
+
+        .Plan-box button:hover {
+            background: #ef6b47;
+            color: #ffffff;
+        }
+
+        /* ===========================
+   LARGE TABLET
+=========================== */
+
+        @media (max-width: 1024px) {
+
+            .Our-Plans {
+                padding: 70px 30px;
+                gap: 25px;
+                min-height: auto;
+            }
+
+            .Plan-box {
+                width: 300px;
+                min-height: 500px;
+            }
+
+            .Plan-box h2 {
+                font-size: 36px;
+            }
+
+            .Plan-box button {
+                font-size: 22px;
+            }
+
+        }
+
+        /* ===========================
+   TABLET
+=========================== */
+
+        @media (max-width: 768px) {
+
+            .Our-Plans {
+                padding: 60px 20px;
+                gap: 20px;
+                min-height: auto;
+            }
+
+            .Plan-box {
+                width: 100%;
+                max-width: 420px;
+                min-height: auto;
+
+                padding: 30px 25px;
+            }
+
+            .Plan-box h2 {
+                font-size: 34px;
+                margin-bottom: 25px;
+            }
+
+            .Plan-box ul li {
+                font-size: 17px;
+                margin-bottom: 18px;
+            }
+
+            .Plan-box button {
+                height: 60px;
+                font-size: 20px;
+            }
+
+        }
+
+        /* ===========================
+   MOBILE
+=========================== */
+
+        @media (max-width: 480px) {
+
+            .Our-Plans {
+                padding: 40px 15px;
+                gap: 15px;
+            }
+
+            .Plan-box {
+                width: 100%;
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+
+            .Plan-box h2 {
+                font-size: 30px;
+            }
+
+            .Plan-box ul li {
+                font-size: 16px;
+                gap: 10px;
+            }
+
+            .Plan-box ul li i {
+                font-size: 16px;
+            }
+
+            .Plan-box button {
+                height: 55px;
+                font-size: 18px;
+            }
+
+            /* Better touch experience */
+            .Plan-box:hover {
+                transform: translateY(-5px);
+            }
+
+        }
+
+        /* ===========================
+   SMALL MOBILE
+=========================== */
+
+        @media (max-width: 360px) {
+
+            .Our-Plans {
+                padding: 30px 10px;
+            }
+
+            .Plan-box {
+                padding: 20px 15px;
+            }
+
+            .Plan-box h2 {
+                font-size: 26px;
+            }
+
+            .Plan-box ul li {
+                font-size: 15px;
+            }
+
+            .Plan-box button {
+                font-size: 17px;
+                height: 50px;
+            }
+
+        }
+
+        .download-app {
+
+            width: 100%;
+            padding: 70px 0 100px;
+
+        }
+
+        .download-container {
+
+            max-width: 1300px;
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 30px;
+
+        }
+
+        .download-content {
+
+            width: 40%;
+
+        }
+
+        .download-content h1 {
+
+            font-size: 60px;
+            line-height: 75px;
+            font-weight: 700;
+            color: #111;
+
+        }
+
+        .download-content span {
+
+            color: #ef7b5d;
+
+        }
+
+        .download-content img {
+
+            width: 260px;
+            margin-top: 35px;
+
+        }
+
+        .mobile-box {
+
+            width: 50%;
+            height: 550px;
+
+            position: relative;
+
+        }
+
+        .circle {
+
+            width: 420px;
+            height: 420px;
+
+            border: 2px solid #dcdcdc;
+            border-radius: 50%;
+
+            position: absolute;
+
+            right: 80px;
+            top: 0;
+
+        }
+
+        .circle::after {
+
+            content: "";
+
+            width: 380px;
+            height: 380px;
+
+            border: 2px solid #dcdcdc;
+            border-radius: 50%;
+
+            position: absolute;
+
+            top: 18px;
+            left: 18px;
+
+        }
+
+        .dot {
+
+            width: 22px;
+            height: 22px;
+
+            background: #f58263;
+
+            border-radius: 50%;
+
+            position: absolute;
+
+            box-shadow: 0 0 15px rgba(245, 130, 99, .7);
+
+        }
+
+        .d1 {
+            top: 0;
+            right: 260px;
+        }
+
+        .d2 {
+            top: 55px;
+            left: 110px;
+        }
+
+        .d3 {
+            top: 60px;
+            right: 90px;
+        }
+
+        .d4 {
+            top: 150px;
+            left: 45px;
+        }
+
+        .d5 {
+            top: 155px;
+            right: 30px;
+        }
+
+        .d6 {
+            bottom: 180px;
+            left: 90px;
+        }
+
+        .d7 {
+            bottom: 140px;
+            right: 180px;
+        }
+
+        .d8 {
+            bottom: 100px;
+            left: 190px;
+        }
+
+        .mobile-front {
+
+            width: 270px;
+
+            position: absolute;
+
+            right: 70px;
+            top: 70px;
+
+            transform: rotate(10deg);
+
+        }
+
+        .mobile-back {
+
+            width: 230px;
+
+            position: absolute;
+
+            left: 90px;
+            bottom: -20px;
+
+            transform: rotate(-25deg);
+
+        }
+
+        .testimonial-section {
+
+            width: 1200px;
+
+            margin: auto;
+            margin-top: -30px;
+
+            background: #ececec;
+
+            border-radius: 25px;
+
+            padding: 60px;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .08);
+
+        }
+
+        .testimonial-section h2 {
+
+            text-align: center;
+
+            font-size: 58px;
+
+            font-weight: 500;
+
+        }
+
+        .testimonial-section h2 span {
+
+            color: #ef7b5d;
+
+            font-weight: 700;
+
+        }
+
+        .testimonial-wrapper {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 60px;
+
+            margin-top: 70px;
+
+        }
+
+        .testimonial-card {
+
+            width: 420px;
+
+            background: #fff;
+
+            position: relative;
+
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .12);
+
+        }
+
+        .card-header {
+
+            background: #ef8567;
+
+            color: #fff;
+
+            padding: 18px 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-top: -20px;
+
+            margin-left: -20px;
+
+            width: 105%;
+
+        }
+
+        .card-header h3 {
+
+            font-size: 28px;
+
+        }
+
+        .card-header p {
+
+            font-size: 18px;
+
+        }
+
+        .rating {
+
+            text-align: right;
+
+            font-size: 22px;
+
+        }
+
+        .rating small {
+
+            display: block;
+
+            font-size: 12px;
+
+        }
+
+        .card-body {
+
+            padding: 50px 35px 30px;
+
+        }
+
+        .card-body p {
+
+            color: #666;
+
+            line-height: 34px;
+
+            font-size: 20px;
+
+        }
+
+        .card-body h1 {
+
+            color: #666;
+
+            font-size: 90px;
+
+            line-height: 60px;
+
+        }
+
+        .slider-dot {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 40px;
+
+        }
+
+        .slider-dot span {
+
+            width: 14px;
+
+            height: 14px;
+
+            border-radius: 50%;
+
+            border: 2px solid #666;
+
+        }
+
+        .slider-dot .active {
+
+            background: #000;
+
+        }
+
+        /* Responsive */
+
+        @media(max-width:991px) {
+
+            .download-container {
+
+                flex-direction: column;
+
+                text-align: center;
+
+            }
+
+            .download-content,
+            .mobile-box {
+
+                width: 100%;
+
+            }
+
+            .testimonial-section {
+
+                width: 95%;
+                padding: 30px;
+
+            }
+
+            .testimonial-wrapper {
+
+                flex-direction: column;
+                align-items: center;
+
+            }
+
+            .download-content h1 {
+
+                font-size: 42px;
+                line-height: 55px;
+
+            }
+
+            .testimonial-section h2 {
+
+                font-size: 38px;
+
+            }
+
+        }
+
+        /* =========================
+   Responsive CSS
+========================= */
+
+        /* Large Laptop */
+        @media (max-width:1200px) {
+
+            .download-container {
+                max-width: 100%;
+                padding: 0 20px;
+            }
+
+            .download-content h1 {
+                font-size: 50px;
+                line-height: 65px;
+            }
+
+            .testimonial-section {
+                width: 95%;
+                padding: 50px 40px;
+            }
+
+            .testimonial-wrapper {
+                gap: 30px;
+            }
+
+            .testimonial-card {
+                width: 100%;
+                max-width: 420px;
+            }
+
+        }
+
+        /* Tablet */
+        @media (max-width:991px) {
+
+            .download-app {
+                padding: 60px 0;
+            }
+
+            .download-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .download-content {
+                width: 100%;
+            }
+
+            .download-content h1 {
+                font-size: 42px;
+                line-height: 55px;
+            }
+
+            .download-content img {
+                width: 220px;
+            }
+
+            .mobile-box {
+                width: 100%;
+                height: 500px;
+            }
+
+            .circle {
+                width: 340px;
+                height: 340px;
+                right: 50%;
+                transform: translateX(50%);
+            }
+
+            .circle::after {
+                width: 300px;
+                height: 300px;
+                top: 18px;
+                left: 18px;
+            }
+
+            .mobile-front {
+                width: 220px;
+                right: 50%;
+                top: 60px;
+                transform: translateX(50%) rotate(10deg);
+            }
+
+            .mobile-back {
+                width: 190px;
+                left: 50%;
+                bottom: 0;
+                transform: translateX(-80%) rotate(-20deg);
+            }
+
+            .testimonial-section {
+                width: 95%;
+                padding: 35px 20px;
+            }
+
+            .testimonial-section h2 {
+                font-size: 38px;
+            }
+
+            .testimonial-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 35px;
+            }
+
+            .testimonial-card {
+                width: 100%;
+                max-width: 500px;
+            }
+
+        }
+
+        /* Mobile */
+        @media (max-width:768px) {
+
+            .download-app {
+                padding: 50px 0;
+            }
+
+            .download-content h1 {
+                font-size: 34px;
+                line-height: 45px;
+            }
+
+            .download-content img {
+                width: 180px;
+                margin-top: 25px;
+            }
+
+            .mobile-box {
+                height: 400px;
+            }
+
+            .circle {
+                width: 280px;
+                height: 280px;
+            }
+
+            .circle::after {
+                width: 240px;
+                height: 240px;
+            }
+
+            .mobile-front {
+                width: 180px;
+                top: 50px;
+            }
+
+            .mobile-back {
+                width: 150px;
+                bottom: 10px;
+            }
+
+            /* Hide decorative dots */
+            .dot {
+                display: none;
+            }
+
+            .testimonial-section {
+                padding: 25px 15px;
+                border-radius: 18px;
+            }
+
+            .testimonial-section h2 {
+                font-size: 30px;
+            }
+
+            .card-header {
+                width: 100%;
+                margin: 0;
+                padding: 15px;
+            }
+
+            .card-header h3 {
+                font-size: 22px;
+            }
+
+            .card-header p {
+                font-size: 15px;
+            }
+
+            .rating {
+                font-size: 18px;
+            }
+
+            .card-body {
+                padding: 30px 20px;
+            }
+
+            .card-body h1 {
+                font-size: 60px;
+            }
+
+            .card-body p {
+                font-size: 16px;
+                line-height: 28px;
+            }
+
+        }
+
+        /* Small Mobile */
+        @media (max-width:480px) {
+
+            .download-container {
+                padding: 0 15px;
+            }
+
+            .download-content h1 {
+                font-size: 28px;
+                line-height: 38px;
+            }
+
+            .download-content img {
+                width: 160px;
+            }
+
+            .mobile-box {
+                height: 320px;
+            }
+
+            .circle {
+                width: 220px;
+                height: 220px;
+            }
+
+            .circle::after {
+                width: 190px;
+                height: 190px;
+                top: 13px;
+                left: 13px;
+            }
+
+            .mobile-front {
+                width: 140px;
+                top: 40px;
+            }
+
+            .mobile-back {
+                width: 120px;
+                bottom: 5px;
+            }
+
+            .testimonial-section h2 {
+                font-size: 24px;
+            }
+
+            .testimonial-card {
+                width: 100%;
+            }
+
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .card-body {
+                padding: 25px 15px;
+            }
+
+            .card-body h1 {
+                font-size: 50px;
+            }
+
+            .card-body p {
+                font-size: 15px;
+                line-height: 24px;
+            }
+
+            .slider-dot {
+                margin-top: 25px;
+            }
+
+        }
+
+        /* Contact Section */
+
+        .contact-section {
+            width: 100%;
+            padding: 80px 20px;
+            background: #f3f3f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .contact-wrapper {
+            width: 100%;
+            max-width: 1500px;
+            background: #eb6d4b;
+            border-radius: 18px;
+            padding: 55px;
+            box-sizing: border-box;
+        }
+
+        .contact-box {
+            width: 100%;
+            min-height: 430px;
+            background: #f5f5f5;
+            border-radius: 18px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .contact-box h2 {
+            font-size: 60px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 30px;
+        }
+
+        .contact-box p {
+            max-width: 850px;
+            font-size: 28px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 60px;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+
+            width: 260px;
+            height: 90px;
+
+            background: #eb6d4b;
+            color: #fff;
+            text-decoration: none;
+
+            font-size: 36px;
+            font-weight: 500;
+
+            border-radius: 60px;
+            transition: .3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #d85f40;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+
+        @media(max-width:992px) {
+
+            .contact-wrapper {
+                padding: 35px;
+            }
+
+            .contact-box {
+                min-height: 350px;
+            }
+
+            .contact-box h2 {
+                font-size: 42px;
+            }
+
+            .contact-box p {
+                font-size: 22px;
+                margin-bottom: 40px;
+            }
+
+            .contact-btn {
+                width: 220px;
+                height: 75px;
+                font-size: 28px;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .contact-section {
+                padding: 50px 15px;
+            }
+
+            .contact-wrapper {
+                padding: 20px;
+            }
+
+            .contact-box {
+                min-height: 280px;
+                padding: 30px 15px;
+            }
+
+            .contact-box h2 {
+                font-size: 32px;
+                margin-bottom: 20px;
+            }
+
+            .contact-box p {
+                font-size: 16px;
+                line-height: 1.5;
+                margin-bottom: 30px;
+            }
+
+            .contact-btn {
+                width: 170px;
+                height: 58px;
+                font-size: 22px;
+            }
+
+        }
+
+        /* ===========================
+   FAQ Section
+=========================== */
+
+        .freq {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Left Part */
+
+        .PartA {
+            width: 50%;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .Questions {
+            width: 90%;
+            max-width: 800px;
+            border-radius: 20px;
+        }
+
+        .Questions h2 {
+            width: 100%;
+            font-weight: 700;
+            font-size: 38px;
+            padding: 20px 0;
+            margin: 0;
+        }
+
+        /* FAQ */
+
+        .faq-item {
+            width: 100%;
+            margin: 20px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            cursor: pointer;
+        }
+
+        .faq-question span {
+            font-size: 15px;
+            font-weight: 600;
+            color: gray;
+            line-height: 1.5;
+        }
+
+        .arrow-icon {
+            width: 15px;
+            height: 15px;
+            border-top: 4px solid #eb6d4b;
+            border-right: 4px solid #eb6d4b;
+            transform: rotate(-45deg);
+            transition: 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 20px;
+        }
+
+        .faq-item.active .arrow-icon {
+            transform: rotate(135deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 25px;
+            font-size: 15px;
+            color: #eb6d4b;
+            line-height: 1.8;
+            transition: all 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            padding: 0 25px 25px;
+        }
+
+        /* Right Part */
+
+        .PartB {
+            width: 50%;
+            min-height: 100vh;
+
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .PartB img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+        }
+
+        /* ===========================
+   Tablet (992px)
+=========================== */
+
+        @media (max-width: 992px) {
+
+            .freq {
+                flex-direction: column;
+            }
+
+            .PartA,
+            .PartB {
+                width: 100%;
+                min-height: auto;
+                padding: 40px 20px;
+            }
+
+            .Questions {
+                width: 100%;
+            }
+
+            .Questions h2 {
+                font-size: 32px;
+                text-align: center;
+                padding: 15px 0;
+            }
+
+            .faq-item {
+                width: 100%;
+            }
+
+            .PartB img {
+                max-width: 500px;
+            }
+        }
+
+        /* ===========================
+   Mobile (768px)
+=========================== */
+
+        @media (max-width: 768px) {
+
+            .Questions h2 {
+                font-size: 28px;
+            }
+
+            .faq-question {
+                padding: 18px;
+            }
+
+            .faq-question span {
+                font-size: 14px;
+            }
+
+            .faq-answer {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            .faq-item.active .faq-answer {
+                max-height: 300px;
+                padding: 0 18px 18px;
+            }
+
+            .PartB img {
+                max-width: 100%;
+            }
+        }
+
+        /* ===========================
+   Small Mobile (480px)
+=========================== */
+
+        @media (max-width: 480px) {
+
+            .PartA,
+            .PartB {
+                padding: 20px 15px;
+            }
+
+            .Questions h2 {
+                font-size: 24px;
+            }
+
+            .faq-question {
+                padding: 15px;
+            }
+
+            .faq-question span {
+                font-size: 13px;
+            }
+
+            .faq-answer {
+                padding: 0 15px;
+                font-size: 13px;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 0 15px 15px;
+            }
+
+            .arrow-icon {
+                width: 12px;
+                height: 12px;
+                border-top: 3px solid #eb6d4b;
+                border-right: 3px solid #eb6d4b;
+            }
+        }
+
+        .footer {
+            width: 100%;
+            background: #67627c;
+            padding: 60px 8%;
+            position: relative;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .footer-column {
+            min-width: 280px;
+        }
+
+        .footer-column h2 {
+            color: #fff;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .line {
+            width: 80px;
+            height: 5px;
+            background: #fff;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .qr {
+            width: 140px;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .playstore {
+            width: 140px;
+        }
+
+        .links {
+            display: flex;
+            gap: 120px;
+            margin-top: 20px;
+        }
+
+        .links ul {
+            list-style: none;
+        }
+
+        .links ul li {
+            margin: 25px 0;
+        }
+
+        .links ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 32px;
+            transition: .3s;
+        }
+
+        .links ul li a:hover {
+            color: #ddd;
+        }
+
+        .footer-column p {
+            color: #fff;
+            font-size: 30px;
+            margin-top: 20px;
+        }
+
+        .footer-card {
+            max-width: 1100px;
+            margin: 70px auto -120px;
+            background: #f5f5f5;
+            border-radius: 20px;
+            padding: 30px 40px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+        }
+
+        .footer-card img {
+            width: 100px;
+        }
+
+        .footer-card p {
+            color: #666;
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+
+        @media(max-width:992px) {
+
+            .footer-container {
+                flex-direction: column;
+            }
+
+            .links {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-column h2 {
+                font-size: 28px;
+            }
+
+            .links ul li a,
+            .footer-column p {
+                font-size: 22px;
+            }
+
+            .footer-card {
+                flex-direction: column;
+                text-align: center;
+                margin-bottom: -80px;
+            }
+
+            .footer-card p {
+                font-size: 18px;
+            }
+        }
+       .copyright {
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    color: #666;
+    padding: 10px 15px;
+    border-top: 2px solid #333;
+    background: #fff;
+    line-height: 1.5;
+    word-wrap: break-word;
+    box-sizing: border-box;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .copyright {
+        font-size: 15px;
+        padding: 10px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+    .copyright {
+        font-size: 13px;
+        padding: 8px 10px;
+        border-top-width: 1px;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 320px) {
+    .copyright {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <img src="./images/ChatGPT Image Jun 5, 2026, 10_37_46 AM.png" alt="Logo">
+
+        </div>
+
+        <div class="menu" id="menu">
+
+            <a href="#Home">Home</a>
+
+            <a href="#About">About</a>
+
+            <a href="#Products">Products</a>
+
+            <a href="#Plans">Plans</a>
+
+            <a href="#coutactUs">Contact</a>
+
+        </div>
+
+        <i class="fa-solid fa-bars" id="toggleMenu"></i>
+
+    </nav>
+
+    <section class="hero" id="Home">
+
+        <div class="text">
+
+            <h2>Streamlined Receipts, Smarter Transactions</h2>
+
+            <p>
+
+                The POS Integration Dashboard bridges your parking system with powerful SDKs for receipt and transaction
+                tracking.
+
+                Automatically calculate hours, apply rates, and provide instant receipts.
+
+                A reliable solution to improve efficiency and enhance customer satisfaction.
+
+            </p>
+
+            <button>Sign In</button>
+
+        </div>
+
+    </section>
+
+    <section class="slider">
+
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+            <div class="carousel-indicators">
+
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active"></button>
+
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1"></button>
+
+            </div>
+
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+
+                    <img src="./images/ChatGPT Image Jun 7, 2026, 10_28_39 AM.png" alt="">
+
+                    <div class="carousel-caption">
+
+                        <h5>Smart Parking</h5>
+
+                        <p>Fast and easy parking management.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="carousel-item">
+
+                    <img src="./images/ChatGPT Image Jun 7, 2026, 10_28_39 AM.png" alt="">
+
+                    <div class="carousel-caption">
+
+                        <h5>Smart Parking</h5>
+
+                        <p>Fast and easy parking management.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+
+                <span class="carousel-control-prev-icon"></span>
+
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+
+                <span class="carousel-control-next-icon"></span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section class="About-Us" id="About">
+
+        <div class="Parta">
+            <img src="./images/Screenshot 2026-06-07 100605.png" alt="">
+        </div>
+
+        <div class="Partb">
+
+            <h1>About Us</h1>
+
+            <div class="box-container">
+                <div class="box1">
+                    <img src="./images/Screenshot_2026-06-07_171309-removebg-preview.png" alt="">
+                    <h5>
+                        Whether you're parking,passing <br>through toll booths,shopping at <br>mall,or refuelig your
+                        vehicle,our <br>all-in-one FASTag has you covered.
+                    </h5>
+                </div>
+                <div class="box1">
+                    <img src="./images/Screenshot_2026-06-07_175126-removebg-preview.png" alt="">
+                    <h5>Save time,fuel,and effort with <br>smart parking solutions from <br>ParkGO</h5>
+                </div>
+                <div class="box1">
+                    <img src="./images/Screenshot_2026-06-07_180036-removebg-preview.png" alt="">
+                    <h5>Never miss out on your insurance <br>and pollution Under Control <br>Certificate (PUCC) renewal
+                        again! <br>With ParkGO.</h5>
+                </div>
+                <div class="box1">
+                    <img src="./images/Screenshot_2026-06-07_180716-removebg-preview.png" alt="">
+                    <h5>With ParkGO,finding imformation <br> regarding RTO services,traffic rules, <br>and more is
+                        easier
+                        then even..</h5>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="Product">
+        <h2>Where Can <span>We Used</span> ?</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="./images/Shopping.png" alt="">
+                <h3>Shopping Malls and <br>Buildings</h3>
+                <p>Can be used widely in malls <br> and building parking areas.</p>
+
+            </div>
+            <div class="card">
+                <img src="./images/Tourists places.png" alt="">
+                <h3>Tourists places</h3>
+                <p>Manages parking for tourists<br>and traveling places.</p>
+
+            </div>
+            <div class="card">
+                <img src="./images/Schools and Colleges.png" alt="">
+                <h3>Schools and Colleges</h3>
+                <p>Helpful for unmanaged <br>parking in schools and <br>colleges.</p>
+
+            </div>
+            <div class="card">
+                <img src="./images/Corporate Building.png" alt="">
+                <h3>Corporate Building</h3>
+                <p>Streamlines vehicle parking <br>in corporate offices and <br> buildings.</p>
+
+            </div>
+            <div class="card"><img src="./images/Theaters and Events.png" alt="">
+                <h3>Theaters and Events</h3>
+                <p>Ease your parking problems <br> in theaters and event <br> programs.</p>
+
+            </div>
+            <div class="card"><img src="./images/Parks.png" alt="">
+                <h3>Parks</h3>
+                <p>Manage the unmanaged <br> parking in parks and <br>playgrounds.</p>
+
+            </div>
+            <div class="card"><img src="./images/Market Places.png" alt="">
+                <h3>Market Places</h3>
+                <p>Useful for crowd <br> management in markets.</p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="Our-product" id="Products">
+        <h1 class="title">
+            Our <span>Products</span>
+        </h1>
+    </section>
+
+    <section class="cotainer-box">
+        <div class="box-cotainer">
+            <div class="box-card">
+                <div class="features">
+                    <h2>Key features:</h2>
+                    <ul>
+                        <li>Operating system, Android 11</li>
+                        <li>4G + 3G + 2G, WiFi 2.4/5G, BT5.0</li>
+                        <li>5.0" HD touch screen</li>
+                        <li>NFC + QR</li>
+                    </ul>
+                </div>
+
+                <div class="phone">
+                    <img src="./images/ChatGPT Image Jun 8, 2026, 05_28_49 PM.png" alt="M20SE">
+                    <h3>M20SE</h3>
+                </div>
+            </div>
+        </div>
+        <div class="box-cotainer">
+            <div class="box-card">
+
+                <div class="phone">
+                    <img src="./images/ChatGPT Image Jun 8, 2026, 05_28_49 PM.png" alt="A100">
+                    <h3>A100</h3>
+                </div>
+
+                <div class="features">
+                    <h2>Key features:</h2>
+                    <ul>
+                        <li>Operating system, Android 13</li>
+                        <li>6.5" touch screen</li>
+                        <li>Quad-core, 2.0GHz</li>
+                        <li>2G/3G/4G, WiFi, GPS, Bluetooth 5.0</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="Plans" id="Plans">
+        <h1 class="title">
+            Our <span>Plans</span>
+        </h1>
+    </section>
+
+    <section class="Our-Plans">
+        <div class="Plan-box">
+            <h2>Silver</h2>
+            <ul>
+                <li><i class="fa-solid fa-square-check"></i> For 1 parking</li>
+                <li><i class="fa-solid fa-square-check"></i> With 2 user access</li>
+                <li><i class="fa-solid fa-square-check"></i> For all types of parking</li>
+                <li><i class="fa-solid fa-square-check"></i> Customer Support</li>
+                <li><i class="fa-solid fa-square-check"></i> Full software support</li>
+            </ul>
+
+            <button>Get Started</button>
+        </div>
+
+        <div class="Plan-box">
+            <h2>Gold</h2>
+
+            <ul>
+                <li><i class="fa-solid fa-square-check"></i> For 3 to 5 parking</li>
+                <li><i class="fa-solid fa-square-check"></i> With 6 to 10 user access</li>
+                <li><i class="fa-solid fa-square-check"></i> For all types of parking</li>
+                <li><i class="fa-solid fa-square-check"></i> Customer support</li>
+                <li><i class="fa-solid fa-square-check"></i> Full software support</li>
+            </ul>
+
+            <button>Get Stared</button>
+
+        </div>
+
+        <div class="Plan-box">
+            <h2>Platinum</h2>
+
+            <ul>
+                <li><i class="fa-solid fa-square-check"></i> For 5+ Parking</li>
+                <li><i class="fa-solid fa-square-check"></i> With 10+ users</li>
+                <li><i class="fa-solid fa-square-check"></i> For all types of parking</li>
+                <li><i class="fa-solid fa-square-check"></i> Customer Support</li>
+                <li><i class="fa-solid fa-square-check"></i> Full software support</li>
+            </ul>
+
+            <button>Get Stared</button>
+
+        </div>
+    </section>
+
+
+    <section class="download-app">
+
+        <div class="download-container">
+
+            <!-- Left Content -->
+
+            <div class="download-content">
+
+                <h1>
+                    DOWNLOAD APP & GET <br>
+                    THE <span>ParkGo !</span>
+                </h1>
+
+                <a href="#">
+                    <img src="./images/png-transparent-get-it-on-google-play-button-thumbnail-removebg-preview.png"
+                        alt="">
+                </a>
+
+            </div>
+
+            <!-- Right Image -->
+
+            <div class="mobile-box">
+
+                <div class="circle"></div>
+
+                <span class="dot d1"></span>
+                <span class="dot d2"></span>
+                <span class="dot d3"></span>
+                <span class="dot d4"></span>
+                <span class="dot d5"></span>
+                <span class="dot d6"></span>
+                <span class="dot d7"></span>
+                <span class="dot d8"></span>
+
+                <img src="./images/moblie phone.png" class="mobile-back">
+                <img src="./images/moblie phone.png" class="mobile-front">
+
+            </div>
+
+        </div>
+
+        <!-- Testimonial -->
+
+        <div class="testimonial-section">
+
+            <h2>
+                What <span>Our Clients</span>
+            </h2>
+
+            <div class="testimonial-wrapper">
+
+                <div class="testimonial-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>Yash Maheswari</h3>
+                            <p>CEO</p>
+
+                        </div>
+
+                        <div class="rating">
+
+                            ★★★★★
+
+                            <small>Testimonial</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>
+
+                            I have been using this software for over a year now and I love it!
+                            I can't imagine life without it. It's so easy to use, and the customer
+                            service is great.
+
+                        </p>
+
+                        <h1>“</h1>
+
+                    </div>
+
+                </div>
+
+                <div class="testimonial-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>Abhinav</h3>
+                            <p>Marketing Coordinator</p>
+
+                        </div>
+
+                        <div class="rating">
+
+                            ★★★★★
+
+                            <small>Testimonial</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>
+
+                            I recently started using ParkGo and I'm blown away by how much easier
+                            it's made my daily commute. The app is incredibly user-friendly.
+
+                        </p>
+
+                        <h1>“</h1>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="slider-dot">
+
+                <span class="active"></span>
+                <span></span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="contact-section" id="coutactUs">
+        <div class="contact-wrapper">
+            <div class="contact-box">
+                <h2>Contact Us</h2>
+
+                <p>
+                    Have a question or concern about parking on campus?
+                    Get Started with ParkGo Today
+                </p>
+
+                <a href="#" class="contact-btn">Reach Out</a>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="freq">
+        <div class="PartA">
+            <div class="Questions">
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        <span>Do you provide require software and hardware both?</span>
+                        <i class="arrow-icon"></i>
+                    </div>
+
+                    <div class="faq-answer">
+                        Yes, we provide both
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is it only for merchants?</span>
+                        <i class="arrow-icon"></i>
+                    </div>
+
+                    <div class="faq-answer">
+                        <p>
+                            No, our services are available for merchants, startups,
+                            enterprises, and individual businesses looking for digital
+                            solutions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>In how much time do you deliver your services?</span>
+                        <i class="arrow-icon"></i>
+                    </div>
+
+                    <div class="faq-answer">
+                        <p>
+                            Delivery time depends on the project scope. Small projects can
+                            be completed within a few days, while larger solutions may take
+                            several weeks.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How much time do you take for software solutions?</span>
+                        <i class="arrow-icon"></i>
+                    </div>
+
+                    <div class="faq-answer">
+                        <p>
+                            Most software projects are delivered within 2–8 weeks,
+                            depending on the features, complexity, and client requirements.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can we order multiple products?</span>
+                        <i class="arrow-icon"></i>
+                    </div>
+
+                    <div class="faq-answer">
+                        <p>
+                            Yes, you can order multiple products or services together, and
+                            we can provide a customized package based on your needs.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="PartB">
+
+            <img src="./images/Parking image.png" alt="">
+        </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <div class="footer-container">
+
+            <div class="footer-column">
+                <h2>Download App</h2>
+                <div class="line"></div>
+
+                <img src="./images/QR.png" alt="QR Code" class="qr">
+
+                <img src="./images/png-transparent-get-it-on-google-play-button-thumbnail-removebg-preview.png"
+                    alt="Google Play" class="playstore">
+            </div>
+
+            <div class="footer-column">
+                <h2>Useful Links</h2>
+                <div class="line"></div>
+
+                <div class="links">
+                    <ul>
+                        <li><a href="#Home">Home</a></li>
+                        <li><a href="#About">About Us</a></li>
+                    </ul>
+
+                    <ul>
+                        <li><a href="#Plans">Our Plans</a></li>
+                        <li><a href="#coutactUs">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h2>Location</h2>
+                <div class="line"></div>
+
+                <p>📍 Jaipur, Rajasthan, India</p>
+            </div>
+
+        </div>
+
+        <div class="footer-card">
+            <img src="./images/ChatGPT Image Jun 5, 2026, 10_37_46 AM.png" alt="Logo">
+
+            <p>
+                At ParkGo, we empower merchants with cutting-edge hardware and
+                software solutions designed to streamline operations and enhance
+                customer experiences.
+            </p>
+        </div>
+    </div> <br><br><br>
+ 
+    <div class="copyright">
+    &copy; Copyrighted &amp; Designed by ParkGo
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        const toggleMenu = document.getElementById("toggleMenu");
+
+        const menu = document.getElementById("menu");
+
+        toggleMenu.addEventListener("click", () => {
+
+            menu.classList.toggle("active");
+
+            if (menu.classList.contains("active")) {
+
+                toggleMenu.classList.remove("fa-bars");
+
+                toggleMenu.classList.add("fa-xmark");
+
+            } else {
+
+                toggleMenu.classList.remove("fa-xmark");
+
+                toggleMenu.classList.add("fa-bars");
+
+            }
+
+        });
+
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(item => {
+            const question = item.querySelector(".faq-question");
+
+            question.addEventListener("click", () => {
+
+                // Close all FAQs
+                faqItems.forEach(faq => {
+                    if (faq !== item) {
+                        faq.classList.remove("active");
+                    }
+                });
+
+                // Toggle current FAQ
+                item.classList.toggle("active");
+
+            });
+        });
+
+    </script>
+
+</body>
+
+</html>
